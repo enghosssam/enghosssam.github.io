@@ -74,6 +74,21 @@
     background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: #fff;
     box-shadow: 0 10px 30px rgba(59,130,246,.35), inset 0 0 0 1px rgba(255,255,255,.2);
   }
+  .hero-grid { display: grid; grid-template-columns: 1fr 290px; gap: 32px; align-items: center; }
+  .photo { margin: 0; position: relative; }
+  .photo::before {
+    content: ""; position: absolute; inset: -10px; border-radius: 36px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6 55%, #ec4899); opacity: .55; filter: blur(22px);
+  }
+  .photo img {
+    position: relative; display: block; width: 100%; height: auto; border-radius: 28px;
+    border: 1px solid rgba(255,255,255,.18); box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .photo { order: -1; width: 180px; }
+    .photo img { border-radius: 24px; }
+  }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 500;
     color: #bcd4f3; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
@@ -89,8 +104,8 @@
   }
   .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
   .btn {
-    display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px;
-    font-weight: 600; font-size: .95rem; text-decoration: none; transition: transform .15s, background .15s, border-color .15s;
+    display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; border-radius: 12px;
+    font-weight: 600; font-size: .9rem; text-decoration: none; transition: transform .15s, background .15s, border-color .15s;
     border: 1px solid rgba(255,255,255,.16); color: #fff; background: rgba(255,255,255,.06);
   }
   .btn:hover { transform: translateY(-1px); background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
@@ -137,12 +152,12 @@
   .card[data-cat="health"] { --c: var(--c-health); }
   .card[data-cat="learn"] { --c: var(--c-learn); }
   .top { display: flex; align-items: center; gap: 14px; }
-  .icon {
-    width: 48px; height: 48px; border-radius: 14px; flex: none; display: grid; place-items: center;
-    color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
+  .logo {
+    width: 72px; height: 72px; flex: none; object-fit: contain; padding: 4px;
+    border-radius: 18px; background: #fff; border: 1px solid var(--line);
+    box-shadow: 0 2px 8px rgba(15,27,42,.06); transition: transform .2s ease;
   }
-  .icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .card:hover .logo { transform: scale(1.06) rotate(-2deg); }
   .card h3 { margin: 0; font-size: 1.18rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .card .ar { margin: 3px 0 0; font-size: .88rem; color: var(--muted); direction: rtl; text-align: left; }
   .card .desc { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.6; flex: 1; }
@@ -177,9 +192,9 @@
 <body>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+   <div class="hero-main">
     <div class="id">
-      <div class="avatar" aria-hidden="true">HA</div>
       <div>
         <div class="eyebrow"><i></i>Building systems for real businesses</div>
         <h1>Hossam Ahmed <span class="name-ar" lang="ar" dir="rtl">م. حسام أحمد</span></h1>
@@ -217,6 +232,10 @@
       <div><b>5</b><span>Industries served</span></div>
       <div><b>3</b><span>ISO standards</span></div>
     </div>
+   </div>
+   <figure class="photo">
+     <img src="hossam.webp" width="640" height="640" alt="Eng. Hossam Ahmed" fetchpriority="high">
+   </figure>
   </div>
 </header>
 
@@ -238,84 +257,84 @@
 
   <div class="grid">
     <a class="card" data-cat="biz" href="https://hossam.tech/sanad/">
-      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></div>
+      <div class="top"><img class="logo" src="logos/sanad.webp" width="72" height="72" alt="Sanad logo" loading="lazy">
         <div><h3>Sanad</h3><p class="ar" lang="ar">سند لإدارة مكاتب المحاماة</p></div></div>
       <p class="desc">Organize clients, cases and documents, and track hearings, meetings, tasks and staff permissions.</p>
       <div class="foot"><span class="tag">Law offices</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
 
     <a class="card" data-cat="biz" href="https://hossam.tech/sail/">
-      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M2 20c2 1 4 1 6 0s4-1 6 0 4 1 6 0M4 16l-1-5h18l-2 5M12 3v8M8 7h8"/></svg></div>
+      <div class="top"><img class="logo" src="logos/sail.webp" width="72" height="72" alt="Sail logo" loading="lazy">
         <div><h3>Sail</h3><p class="ar" lang="ar">سيل لإدارة التخليص الجمركي</p></div></div>
       <p class="desc">Manage customs clearance, shipments, customers, documents, invoices and payments with operational reports.</p>
       <div class="foot"><span class="tag">Customs clearance</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
 
     <a class="card" data-cat="biz" href="https://hossam.tech/sellora/">
-      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6.2"/></svg></div>
+      <div class="top"><img class="logo" src="logos/sellora.webp" width="72" height="72" alt="Sellora logo" loading="lazy">
         <div><h3>Sellora</h3><p class="ar" lang="ar">Sellora لإدارة مبيعات الجملة</p></div></div>
       <p class="desc">Manage wholesale sales, inventory, orders and sales representatives, with invoicing and business reports.</p>
       <div class="foot"><span class="tag">Wholesale</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
 
     <a class="card" data-cat="biz" href="https://hossam.tech/supplyx/">
-      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M1 5h13v11H1zM14 9h4l3 3v4h-7"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></div>
+      <div class="top"><img class="logo" src="logos/supplyx.webp" width="72" height="72" alt="SupplyX logo" loading="lazy">
         <div><h3>SupplyX</h3><p class="ar" lang="ar">SupplyX لإدارة الأساطيل</p></div></div>
       <p class="desc">Plan trips and manage vehicles, drivers, maintenance, invoices and financial reports.</p>
       <div class="foot"><span class="tag">Fleet management</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
 
     <a class="card" data-cat="svc" href="https://hossam.tech/SanQ/">
-      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2.5"/></svg></div>
+      <div class="top"><img class="logo" src="logos/sanq.webp" width="72" height="72" alt="SanQ logo" loading="lazy">
         <div><h3>SanQ</h3><p class="ar" lang="ar">SanQ نظام الطابور الرقمي</p></div></div>
       <p class="desc">Queue management for multiple companies and branches: ticket kiosk and printer, screens that display and announce numbers, a staff counter and an admin dashboard with reports.</p>
       <div class="foot"><span class="tag">Queue management</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
 
     <a class="card" data-cat="svc" href="https://hossam.tech/forky/?lang=en">
-      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M18 21V3c-2.5 1-4 4-4 8h4"/></svg></div>
+      <div class="top"><img class="logo" src="logos/forky.webp" width="72" height="72" alt="Forky logo" loading="lazy">
         <div><h3>Forky</h3><p class="ar" lang="ar">فوركي لإدارة المطاعم والمقاهي</p></div></div>
       <p class="desc">Run restaurants, cafés and branches on one subscription: QR table ordering, offline cash sales after setup, and inventory, invoices and payroll in one dashboard.</p>
       <div class="foot"><span class="tag">Restaurants &amp; cafés</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
 
     <a class="card" data-cat="doc" href="https://hossam.tech/ShieldEX/">
-      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div class="top"><img class="logo" src="logos/shieldex.webp" width="72" height="72" alt="ShieldEX logo" loading="lazy">
         <div><h3>ShieldEX</h3><p class="ar" lang="ar">ShieldEX لمشاركة المستندات بأمان</p></div></div>
       <p class="desc">Share PDFs with access codes, set viewing and download permissions, add watermarks and review access logs.</p>
       <div class="foot"><span class="tag">Secure documents</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
 
     <a class="card" data-cat="doc" href="https://hossam.tech/bms/">
-      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 21V4h11v17M15 9h5v12M2 21h20M8 8h3M8 12h3M8 16h3"/></svg></div>
+      <div class="top"><img class="logo" src="logos/imara.webp" width="72" height="72" alt="Imara logo" loading="lazy">
         <div><h3>Imara</h3><p class="ar" lang="ar">عِمارة لإدارة حسابات المباني</p></div></div>
       <p class="desc">Residential building accounts: residents, units, funds, monthly charges, collections and debts, with PDF receipts, accounting reports and an audit trail.</p>
       <div class="foot"><span class="tag">Property accounts</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
 
     <a class="card" data-cat="health" href="https://hossam.tech/SyNutri/">
-      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 7c-3-2-8-1-8 5 0 5 3 9 6 9 1 0 1.5-.5 2-.5s1 .5 2 .5c3 0 6-4 6-9 0-6-5-7-8-5z"/><path d="M12 7c0-2 1-4 3-4"/></svg></div>
+      <div class="top"><img class="logo" src="logos/synutri.webp" width="72" height="72" alt="SyNutri logo" loading="lazy">
         <div><h3>SyNutri</h3><p class="ar" lang="ar">SyNutri لإدارة عيادات التغذية</p></div></div>
       <p class="desc">Manage nutrition clinics and branches: patient records, diet plans, measurements, appointments and messaging, with a patient portal and reports.</p>
       <div class="foot"><span class="tag">Nutrition clinics</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
 
     <a class="card" data-cat="health" href="https://hossam.tech/qoot/">
-      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+      <div class="top"><img class="logo" src="logos/qoot.webp" width="72" height="72" alt="Qoot logo" loading="lazy">
         <div><h3>Qoot <span class="badge">In development</span></h3><p class="ar" lang="ar">قوت لتخطيط الوجبات</p></div></div>
       <p class="desc">Meal schedules and menu cycles with a food library, nutritional values, calories, allergens, special menus and printable meal plans.</p>
       <div class="foot"><span class="tag">Meal planning</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
 
     <a class="card" data-cat="learn" href="https://bariq.hossam.tech/">
-      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+      <div class="top"><img class="logo" src="logos/bariq.webp" width="72" height="72" alt="Bariq logo" loading="lazy">
         <div><h3>Bariq</h3><p class="ar" lang="ar">منصة بريق لتنمية الانتباه والذاكرة</p></div></div>
       <p class="desc">Cognitive games for attention, memory and impulse control, with ADHD awareness content for parents.</p>
       <div class="foot"><span class="tag">Cognitive games</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
 
     <a class="card" data-cat="learn" href="https://hossam.tech/SIA/">
-      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></div>
+      <div class="top"><img class="logo" src="logos/sia.webp" width="72" height="72" alt="SIA logo" loading="lazy">
         <div><h3>SIA</h3><p class="ar" lang="ar">SIA للألغاز والمسابقات</p></div></div>
       <p class="desc">Quizzes and puzzles in mathematics, science, history, geography and general knowledge, with results and attempt history.</p>
       <div class="foot"><span class="tag">Quizzes &amp; puzzles</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
