@@ -6,6 +6,7 @@
 <title>Hossam Ahmed | Systems &amp; Projects</title>
 <meta name="description" content="Systems built by Eng. Hossam Ahmed for law offices, queues, fleets, customs, wholesale, restaurants, nutrition clinics and secure document sharing.">
 <link rel="canonical" href="https://enghosssam.github.io/">
+<meta name="theme-color" content="#0b1a2e">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Hossam Ahmed | Systems &amp; Projects">
 <meta property="og:description" content="Systems built by Eng. Hossam Ahmed for law offices, queues, fleets, customs clearance, wholesale, restaurants and nutrition clinics, with a link to each platform.">
@@ -16,154 +17,327 @@
 <meta property="og:image:alt" content="Hossam Ahmed: IT Manager, Systems Developer and the systems he built">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://enghosssam.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1a2e'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%2360a5fa' text-anchor='middle'%3EHA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","url":"https://enghosssam.github.io/","mainEntity":{"@type":"Person","@id":"https://hossam.tech/#person","name":"Hossam Ahmed","alternateName":"م. حسام أحمد","url":"https://hossam.tech/","jobTitle":"IT Manager and Systems Developer","sameAs":["https://www.linkedin.com/in/hossam--ahmed/","https://github.com/enghosssam"]}}
 </script>
 <style>
   :root {
-    --bg: #f6f7f9; --card: #ffffff; --text: #16202c; --muted: #5a6673; --line: #e2e6eb;
-    --accent: #0b5cad; --accent-soft: #e8f0fa; --badge: #8a5a00; --badge-bg: #fff3d6;
+    --navy: #0b1a2e; --navy-2: #12263f; --sky: #60a5fa;
+    --bg: #f4f6fa; --card: #fff; --text: #0f1b2a; --muted: #5b6878; --line: #e3e8ef;
+    --shadow: 0 1px 2px rgba(15,27,42,.04), 0 4px 16px rgba(15,27,42,.05);
+    --shadow-hover: 0 2px 4px rgba(15,27,42,.06), 0 16px 40px rgba(15,27,42,.12);
+    --c-biz: #2563eb; --c-svc: #ea580c; --c-doc: #7c3aed; --c-health: #059669; --c-learn: #db2777;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0f141a; --card: #161d25; --text: #e7edf3; --muted: #9aa7b4; --line: #26313c;
-      --accent: #6aa8ec; --accent-soft: #182637; --badge: #f0c36a; --badge-bg: #2e2716;
+      --bg: #08111e; --card: #0f1c2e; --text: #e6edf5; --muted: #93a3b5; --line: #1d2d43;
+      --shadow: none; --shadow-hover: 0 16px 40px rgba(0,0,0,.45);
+      --c-biz: #60a5fa; --c-svc: #fb923c; --c-doc: #a78bfa; --c-health: #34d399; --c-learn: #f472b6;
     }
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--accent); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 16px 56px; }
-  header { margin-bottom: 32px; }
-  h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.2; margin: 0 0 6px; }
-  h1 .ar, .ar { font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", system-ui, sans-serif; }
-  .name-ar { display: inline-block; }
-  .sep { color: var(--muted); font-weight: 400; }
-  .role { color: var(--muted); margin: 0 0 18px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-  .links a {
-    display: inline-block; padding: 7px 14px; border-radius: 999px; text-decoration: none;
-    background: var(--accent-soft); border: 1px solid var(--line); font-size: .95rem;
+  [lang="ar"] { font-family: "IBM Plex Sans Arabic", Tahoma, "Segoe UI", sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  svg { display: block; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; color: #fff;
+    background:
+      radial-gradient(900px 400px at 85% -10%, rgba(96,165,250,.28), transparent 60%),
+      radial-gradient(700px 380px at -10% 120%, rgba(124,58,237,.22), transparent 60%),
+      var(--navy);
+    border-top: 4px solid var(--sky);
   }
-  .links a.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 34px 0 12px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 64px; padding-bottom: 72px; }
+  .id { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .avatar {
+    width: 84px; height: 84px; border-radius: 22px; flex: none;
+    display: grid; place-items: center; font-weight: 800; font-size: 1.9rem; letter-spacing: -.02em;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: #fff;
+    box-shadow: 0 10px 30px rgba(59,130,246,.35), inset 0 0 0 1px rgba(255,255,255,.2);
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 500;
+    color: #bcd4f3; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    padding: 4px 12px 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52,211,153,.18); }
+  h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); line-height: 1.05; margin: 0; font-weight: 800; letter-spacing: -.03em; }
+  .name-ar { display: block; font-size: clamp(1.1rem, 2.6vw, 1.45rem); font-weight: 500; color: #9fb6d3; margin-top: 8px; letter-spacing: 0; text-align: left; }
+  .roles { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .roles li {
+    font-size: .9rem; font-weight: 500; color: #dbe7f6; padding: 6px 12px; border-radius: 10px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+  }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px;
+    font-weight: 600; font-size: .95rem; text-decoration: none; transition: transform .15s, background .15s, border-color .15s;
+    border: 1px solid rgba(255,255,255,.16); color: #fff; background: rgba(255,255,255,.06);
+  }
+  .btn:hover { transform: translateY(-1px); background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
+  .btn.primary { background: #fff; color: var(--navy); border-color: #fff; }
+  .btn.primary:hover { background: #e8f1ff; }
+  .btn svg { width: 18px; height: 18px; }
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 44px; max-width: 620px;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; overflow: hidden;
+  }
+  .stats div { background: rgba(11,26,46,.85); padding: 16px 18px; }
+  .stats b { display: block; font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; }
+  .stats span { font-size: .82rem; color: #9fb6d3; }
+
+  /* ---------- Projects ---------- */
+  main.wrap { padding-top: 56px; padding-bottom: 24px; }
+  .head { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
+  .head h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; font-weight: 800; }
+  .head p { margin: 4px 0 0; color: var(--muted); }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+  .filters button {
+    font: inherit; font-size: .88rem; font-weight: 500; cursor: pointer; border: 0; background: transparent; color: var(--muted);
+    padding: 7px 13px; border-radius: 10px; transition: background .15s, color .15s;
+  }
+  .filters button:hover { color: var(--text); }
+  .filters button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  @media (prefers-color-scheme: dark) { .filters button[aria-pressed="true"] { background: #e6edf5; color: var(--navy); } }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
   .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px;
-    display: flex; flex-direction: column; gap: 8px;
+    --c: var(--c-biz);
+    position: relative; display: flex; flex-direction: column; gap: 12px; padding: 22px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+    text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, border-color .2s;
+    overflow: hidden;
   }
-  .card h3 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .card h3 a { text-decoration: none; }
-  .card h3 a:hover { text-decoration: underline; }
-  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
-  .card .ar { direction: rtl; text-align: right; color: var(--text); font-size: .95rem; }
-  .badge { font-size: .72rem; font-weight: 600; color: var(--badge); background: var(--badge-bg); padding: 2px 8px; border-radius: 999px; }
-  footer { margin-top: 44px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 18px; }
+  .card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--c); opacity: 0; transition: opacity .2s;
+  }
+  .card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--c) 35%, var(--line)); outline: none; }
+  .card:hover::before, .card:focus-visible::before { opacity: 1; }
+  .card[data-cat="svc"] { --c: var(--c-svc); }
+  .card[data-cat="doc"] { --c: var(--c-doc); }
+  .card[data-cat="health"] { --c: var(--c-health); }
+  .card[data-cat="learn"] { --c: var(--c-learn); }
+  .top { display: flex; align-items: center; gap: 14px; }
+  .icon {
+    width: 48px; height: 48px; border-radius: 14px; flex: none; display: grid; place-items: center;
+    color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
+  }
+  .icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0; font-size: 1.18rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card .ar { margin: 3px 0 0; font-size: .88rem; color: var(--muted); direction: rtl; text-align: left; }
+  .card .desc { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.6; flex: 1; }
+  .foot { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px dashed var(--line); font-size: .82rem; }
+  .tag { font-weight: 600; color: var(--c); }
+  .go { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text); }
+  .go svg { width: 16px; height: 16px; transition: transform .2s; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card:hover .go svg { transform: translateX(3px); }
+  .badge { font-size: .7rem; font-weight: 600; letter-spacing: .01em; color: #92400e; background: #fef3c7; padding: 3px 8px; border-radius: 999px; }
+  @media (prefers-color-scheme: dark) { .badge { color: #fcd34d; background: rgba(252,211,77,.12); } }
+  .card.hide { display: none; }
+
+  /* ---------- Footer ---------- */
+  footer { margin-top: 56px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 24px; padding-bottom: 36px; color: var(--muted); font-size: .9rem; }
+  footer a { color: var(--text); font-weight: 600; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 560px) {
+    .hero .wrap { padding-top: 44px; padding-bottom: 52px; }
+    .avatar { width: 64px; height: 64px; font-size: 1.45rem; border-radius: 18px; }
+    .stats b { font-size: 1.35rem; }
+    .stats div { padding: 12px 14px; }
+    .btn { padding: 10px 14px; }
+    .grid { grid-template-columns: 1fr; }
+    .filters { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+    .filters button { white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Hossam Ahmed <span class="sep" aria-hidden="true">|</span> <span class="ar name-ar" lang="ar" dir="rtl">م. حسام أحمد</span></h1>
-    <p class="role">IT Manager · Systems Developer · IT Infrastructure &amp; Cybersecurity · ISO 27001 / 31000 / 9001 Consultant &amp; Auditor</p>
-    <ul class="links">
-      <li><a class="primary" href="https://hossam.tech/">hossam.tech</a></li>
-      <li><a href="https://hossam.tech/en/">English site</a></li>
-      <li><a href="https://www.linkedin.com/in/hossam--ahmed/">LinkedIn</a></li>
-      <li><a href="https://github.com/enghosssam">GitHub</a></li>
-      <li><a href="https://hossam.tech/assets/Hossam-Ahmed-CV-English.pdf">CV (English)</a></li>
-      <li><a href="https://hossam.tech/assets/Hossam-Ahmed-CV-Arabic.pdf">CV (Arabic)</a></li>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="id">
+      <div class="avatar" aria-hidden="true">HA</div>
+      <div>
+        <div class="eyebrow"><i></i>Building systems for real businesses</div>
+        <h1>Hossam Ahmed <span class="name-ar" lang="ar" dir="rtl">م. حسام أحمد</span></h1>
+      </div>
+    </div>
+
+    <ul class="roles">
+      <li>IT Manager</li>
+      <li>Systems Developer</li>
+      <li>IT Infrastructure &amp; Cybersecurity</li>
+      <li>ISO 27001 / 31000 / 9001 Consultant &amp; Auditor</li>
     </ul>
-  </header>
 
-  <main>
-    <h2>Business management</h2>
-    <div class="grid">
-      <article class="card">
-        <h3><a href="https://hossam.tech/sanad/">Sanad</a></h3>
-        <p>Organize clients, cases and documents, and track hearings, meetings, tasks and staff permissions.</p>
-        <p class="ar" lang="ar">سند لإدارة مكاتب المحاماة</p>
-      </article>
-      <article class="card">
-        <h3><a href="https://hossam.tech/sail/">Sail</a></h3>
-        <p>Manage customs clearance, shipments, customers, documents, invoices and payments with operational reports.</p>
-        <p class="ar" lang="ar">سيل لإدارة التخليص الجمركي</p>
-      </article>
-      <article class="card">
-        <h3><a href="https://hossam.tech/sellora/">Sellora</a></h3>
-        <p>Manage wholesale sales, inventory, orders and sales representatives, with invoicing and business reports.</p>
-        <p class="ar" lang="ar">Sellora لإدارة مبيعات الجملة</p>
-      </article>
-      <article class="card">
-        <h3><a href="https://hossam.tech/supplyx/">SupplyX</a></h3>
-        <p>Plan trips and manage vehicles, drivers, maintenance, invoices and financial reports.</p>
-        <p class="ar" lang="ar">SupplyX لإدارة الأساطيل</p>
-      </article>
+    <div class="cta">
+      <a class="btn primary" href="https://hossam.tech/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        hossam.tech</a>
+      <a class="btn" href="https://hossam.tech/en/">English site</a>
+      <a class="btn" href="https://www.linkedin.com/in/hossam--ahmed/">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>
+        LinkedIn</a>
+      <a class="btn" href="https://github.com/enghosssam">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+        GitHub</a>
+      <a class="btn" href="https://hossam.tech/assets/Hossam-Ahmed-CV-English.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        CV (EN)</a>
+      <a class="btn" href="https://hossam.tech/assets/Hossam-Ahmed-CV-Arabic.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        CV (AR)</a>
     </div>
 
-    <h2>Customer service &amp; restaurants</h2>
-    <div class="grid">
-      <article class="card">
-        <h3><a href="https://hossam.tech/SanQ/">SanQ</a></h3>
-        <p>Queue management for multiple companies and branches: ticket kiosk and printer, screens that display and announce numbers, a staff counter and an admin dashboard with reports.</p>
-        <p class="ar" lang="ar">SanQ نظام الطابور الرقمي</p>
-      </article>
-      <article class="card">
-        <h3><a href="https://hossam.tech/forky/?lang=en">Forky</a></h3>
-        <p>Run restaurants, cafés and branches on one subscription: QR table ordering, offline cash sales after setup, and inventory, invoices and payroll in one dashboard.</p>
-        <p class="ar" lang="ar">فوركي لإدارة المطاعم والمقاهي</p>
-      </article>
+    <div class="stats">
+      <div><b>12</b><span>Systems built</span></div>
+      <div><b>5</b><span>Industries served</span></div>
+      <div><b>3</b><span>ISO standards</span></div>
     </div>
+  </div>
+</header>
 
-    <h2>Documents &amp; property</h2>
-    <div class="grid">
-      <article class="card">
-        <h3><a href="https://hossam.tech/ShieldEX/">ShieldEX</a></h3>
-        <p>Share PDFs with access codes, set viewing and download permissions, add watermarks and review access logs.</p>
-        <p class="ar" lang="ar">ShieldEX لمشاركة المستندات بأمان</p>
-      </article>
-      <article class="card">
-        <h3><a href="https://hossam.tech/bms/">Imara</a></h3>
-        <p>Residential building accounts: residents, units, funds, monthly charges, collections and debts, with PDF receipts, accounting reports and an audit trail.</p>
-        <p class="ar" lang="ar">عِمارة لإدارة حسابات المباني</p>
-      </article>
+<main class="wrap" id="projects">
+  <div class="head">
+    <div>
+      <h2>Systems &amp; Projects</h2>
+      <p>Platforms in production, each with its own site.</p>
     </div>
-
-    <h2>Health &amp; nutrition</h2>
-    <div class="grid">
-      <article class="card">
-        <h3><a href="https://hossam.tech/SyNutri/">SyNutri</a></h3>
-        <p>Manage nutrition clinics and branches: patient records, diet plans, measurements, appointments and messaging, with a patient portal and reports.</p>
-        <p class="ar" lang="ar">SyNutri لإدارة عيادات التغذية</p>
-      </article>
-      <article class="card">
-        <h3><a href="https://hossam.tech/qoot/">Qoot</a> <span class="badge">In development</span></h3>
-        <p>Meal schedules and menu cycles with a food library, nutritional values, calories, allergens, special menus and printable meal plans.</p>
-        <p class="ar" lang="ar">قوت لتخطيط الوجبات</p>
-      </article>
+    <div class="filters" role="group" aria-label="Filter by category">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="biz" aria-pressed="false">Business</button>
+      <button type="button" data-f="svc" aria-pressed="false">Service &amp; Restaurants</button>
+      <button type="button" data-f="doc" aria-pressed="false">Documents &amp; Property</button>
+      <button type="button" data-f="health" aria-pressed="false">Health</button>
+      <button type="button" data-f="learn" aria-pressed="false">Learning</button>
     </div>
+  </div>
 
-    <h2>Learning</h2>
-    <div class="grid">
-      <article class="card">
-        <h3><a href="https://bariq.hossam.tech/">Bariq</a></h3>
-        <p>Cognitive games for attention, memory and impulse control, with ADHD awareness content for parents.</p>
-        <p class="ar" lang="ar">منصة بريق لتنمية الانتباه والذاكرة</p>
-      </article>
-      <article class="card">
-        <h3><a href="https://hossam.tech/SIA/">SIA</a></h3>
-        <p>Quizzes and puzzles in mathematics, science, history, geography and general knowledge, with results and attempt history.</p>
-        <p class="ar" lang="ar">SIA للألغاز والمسابقات</p>
-      </article>
-    </div>
-  </main>
+  <div class="grid">
+    <a class="card" data-cat="biz" href="https://hossam.tech/sanad/">
+      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></div>
+        <div><h3>Sanad</h3><p class="ar" lang="ar">سند لإدارة مكاتب المحاماة</p></div></div>
+      <p class="desc">Organize clients, cases and documents, and track hearings, meetings, tasks and staff permissions.</p>
+      <div class="foot"><span class="tag">Law offices</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
 
-  <footer>
-    © 2026 Hossam Ahmed · Full profile, experience and certifications at <a href="https://hossam.tech/">hossam.tech</a>
-  </footer>
-</div>
+    <a class="card" data-cat="biz" href="https://hossam.tech/sail/">
+      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M2 20c2 1 4 1 6 0s4-1 6 0 4 1 6 0M4 16l-1-5h18l-2 5M12 3v8M8 7h8"/></svg></div>
+        <div><h3>Sail</h3><p class="ar" lang="ar">سيل لإدارة التخليص الجمركي</p></div></div>
+      <p class="desc">Manage customs clearance, shipments, customers, documents, invoices and payments with operational reports.</p>
+      <div class="foot"><span class="tag">Customs clearance</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+
+    <a class="card" data-cat="biz" href="https://hossam.tech/sellora/">
+      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6.2"/></svg></div>
+        <div><h3>Sellora</h3><p class="ar" lang="ar">Sellora لإدارة مبيعات الجملة</p></div></div>
+      <p class="desc">Manage wholesale sales, inventory, orders and sales representatives, with invoicing and business reports.</p>
+      <div class="foot"><span class="tag">Wholesale</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+
+    <a class="card" data-cat="biz" href="https://hossam.tech/supplyx/">
+      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M1 5h13v11H1zM14 9h4l3 3v4h-7"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></div>
+        <div><h3>SupplyX</h3><p class="ar" lang="ar">SupplyX لإدارة الأساطيل</p></div></div>
+      <p class="desc">Plan trips and manage vehicles, drivers, maintenance, invoices and financial reports.</p>
+      <div class="foot"><span class="tag">Fleet management</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+
+    <a class="card" data-cat="svc" href="https://hossam.tech/SanQ/">
+      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2.5"/></svg></div>
+        <div><h3>SanQ</h3><p class="ar" lang="ar">SanQ نظام الطابور الرقمي</p></div></div>
+      <p class="desc">Queue management for multiple companies and branches: ticket kiosk and printer, screens that display and announce numbers, a staff counter and an admin dashboard with reports.</p>
+      <div class="foot"><span class="tag">Queue management</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+
+    <a class="card" data-cat="svc" href="https://hossam.tech/forky/?lang=en">
+      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M18 21V3c-2.5 1-4 4-4 8h4"/></svg></div>
+        <div><h3>Forky</h3><p class="ar" lang="ar">فوركي لإدارة المطاعم والمقاهي</p></div></div>
+      <p class="desc">Run restaurants, cafés and branches on one subscription: QR table ordering, offline cash sales after setup, and inventory, invoices and payroll in one dashboard.</p>
+      <div class="foot"><span class="tag">Restaurants &amp; cafés</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+
+    <a class="card" data-cat="doc" href="https://hossam.tech/ShieldEX/">
+      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><h3>ShieldEX</h3><p class="ar" lang="ar">ShieldEX لمشاركة المستندات بأمان</p></div></div>
+      <p class="desc">Share PDFs with access codes, set viewing and download permissions, add watermarks and review access logs.</p>
+      <div class="foot"><span class="tag">Secure documents</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+
+    <a class="card" data-cat="doc" href="https://hossam.tech/bms/">
+      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 21V4h11v17M15 9h5v12M2 21h20M8 8h3M8 12h3M8 16h3"/></svg></div>
+        <div><h3>Imara</h3><p class="ar" lang="ar">عِمارة لإدارة حسابات المباني</p></div></div>
+      <p class="desc">Residential building accounts: residents, units, funds, monthly charges, collections and debts, with PDF receipts, accounting reports and an audit trail.</p>
+      <div class="foot"><span class="tag">Property accounts</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+
+    <a class="card" data-cat="health" href="https://hossam.tech/SyNutri/">
+      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 7c-3-2-8-1-8 5 0 5 3 9 6 9 1 0 1.5-.5 2-.5s1 .5 2 .5c3 0 6-4 6-9 0-6-5-7-8-5z"/><path d="M12 7c0-2 1-4 3-4"/></svg></div>
+        <div><h3>SyNutri</h3><p class="ar" lang="ar">SyNutri لإدارة عيادات التغذية</p></div></div>
+      <p class="desc">Manage nutrition clinics and branches: patient records, diet plans, measurements, appointments and messaging, with a patient portal and reports.</p>
+      <div class="foot"><span class="tag">Nutrition clinics</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+
+    <a class="card" data-cat="health" href="https://hossam.tech/qoot/">
+      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <div><h3>Qoot <span class="badge">In development</span></h3><p class="ar" lang="ar">قوت لتخطيط الوجبات</p></div></div>
+      <p class="desc">Meal schedules and menu cycles with a food library, nutritional values, calories, allergens, special menus and printable meal plans.</p>
+      <div class="foot"><span class="tag">Meal planning</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+
+    <a class="card" data-cat="learn" href="https://bariq.hossam.tech/">
+      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <div><h3>Bariq</h3><p class="ar" lang="ar">منصة بريق لتنمية الانتباه والذاكرة</p></div></div>
+      <p class="desc">Cognitive games for attention, memory and impulse control, with ADHD awareness content for parents.</p>
+      <div class="foot"><span class="tag">Cognitive games</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+
+    <a class="card" data-cat="learn" href="https://hossam.tech/SIA/">
+      <div class="top"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></div>
+        <div><h3>SIA</h3><p class="ar" lang="ar">SIA للألغاز والمسابقات</p></div></div>
+      <p class="desc">Quizzes and puzzles in mathematics, science, history, geography and general knowledge, with results and attempt history.</p>
+      <div class="foot"><span class="tag">Quizzes &amp; puzzles</span><span class="go">Visit<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Hossam Ahmed</span>
+    <span>Full profile, experience and certifications at <a href="https://hossam.tech/">hossam.tech</a></span>
+  </div>
+</footer>
+
+<script>
+  const btns = document.querySelectorAll('.filters button');
+  const cards = document.querySelectorAll('.card');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.f;
+    cards.forEach(c => c.classList.toggle('hide', f !== 'all' && c.dataset.cat !== f));
+  }));
+</script>
 </body>
 </html>
